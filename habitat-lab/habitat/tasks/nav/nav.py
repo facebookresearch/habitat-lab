@@ -600,6 +600,14 @@ class SPL(Measure):
 
         self._previous_position = current_position
 
+        # Staying at the goal incurs no path-length penalty.
+        if (
+            self._start_end_episode_distance == 0
+            and self._agent_episode_distance == 0
+        ):
+            self._metric = ep_success
+            return
+
         self._metric = ep_success * (
             self._start_end_episode_distance
             / max(
